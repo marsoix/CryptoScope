@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoScope — Crypto Market Intelligence Terminal</title>
+  <meta name="description" content="Screen top crypto coins, read OHLCV charts, technical signals, forecast scenarios, and exchange liquidity in one free, fast, browser-based terminal.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://cryptoscope.123com.online/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CryptoScope">
+  <meta property="og:title" content="CryptoScope — Crypto Market Intelligence Terminal">
+  <meta property="og:description" content="Screen crypto markets, inspect OHLCV candles, read technical signals, compare forecast scenarios, and evaluate exchange liquidity — free, fast, and browser-based.">
+  <meta property="og:url" content="https://cryptoscope.123com.online/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CryptoScope — Crypto Market Intelligence Terminal">
+  <meta name="twitter:description" content="Five connected research modules for crypto traders and analysts: Screener, OHLCV Charts, Technical Signals, Forecast Scenarios, and Exchange Comparator.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0f'/%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='%2357575e'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='none' stroke='%237c5cff' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%237c5cff'/%3E%3Cpath d='M16 2.5v6M16 23.5v6M2.5 16h6M23.5 16h6' stroke='%239b9ba3' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://cryptoscope.123com.online/#app",
+        "name": "CryptoScope",
+        "alternateName": "CryptoScope Market Intelligence Terminal",
+        "url": "https://cryptoscope.123com.online/",
+        "description": "A free, static, browser-based cryptocurrency market intelligence terminal with five connected modules: Market Screener, OHLCV Historical Charts, Technical Analysis & Signals, Price Forecasts & Scenarios, and Exchange & Markets Comparator.",
+        "applicationCategory": "FinanceApplication",
+        "applicationSubCategory": "Cryptocurrency market research",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "Requires JavaScript and HTML5 Canvas",
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Market Screener with global KPIs, search, performance filters, market-cap tiers and sortable top-100 table",
+          "OHLCV historical candlestick and line charts with 7D, 30D, 90D and 1Y views and CSV export",
+          "Technical analysis summary with trend bias, RSI, MACD, moving averages, ADX, support and resistance levels and risk notes",
+          "Conservative, Base and Bullish price forecast scenarios with upside/downside and implied market cap calculations",
+          "Exchange and markets comparator with trading pairs, price variance versus reference, 24h volume share and venue directory"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "CryptoScope",
+          "url": "https://cryptoscope.123com.online/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://cryptoscope.123com.online/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is CryptoScope free to use, and do I need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. CryptoScope is free and runs entirely in your browser. There is no sign-up, no API key, and no wallet connection. Market data is requested directly from the public CoinLore API v2, and your only stored data are a short-lived local cache and your last selected coin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How often does CryptoScope update market data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Live prices, volumes and global metrics refresh every few minutes at the source and are cached in your browser for 60 to 120 seconds. Daily OHLCV candles, technical ratings and forecasts update about once per day. Use the Refresh action in a module header to bypass the cache and request a fresh response."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the Demo Snapshot status mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If a CoinLore endpoint times out, is blocked, hits a rate limit, or lacks data for the selected asset, CryptoScope switches that module to a locally generated, deterministic demo snapshot. The header pill changes to Demo Snapshot and an alert explains what happened. Demo figures are illustrative, not live, and should never be treated as real-time market data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are CryptoScope price forecasts financial advice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Forecasts and scenarios are model-generated projections for research and education only. They are not recommendations, predictions, or an offer to buy or sell any asset. Crypto markets are volatile and you can lose money; always do your own research and seek professional advice where appropriate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which timeframes and chart types are available in OHLCV Charts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CryptoScope loads up to 365 daily UTC candles per asset and lets you view the latest 7, 30, 90 days or full year. You can switch between candlestick and line views, inspect any candle with the crosshair readout, read the OHLCV summary table, and export the active timeframe as a CSV file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are technical signals and support/resistance levels calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The trend bias and momentum readings use CoinLore's daily technical snapshot — rating, signal counts, RSI(14), MACD, EMA(20), SMA(50), SMA(200) and ADX(14) — when available. Support and resistance levels, realised volatility, reward-to-risk and risk notes are computed in your browser from daily highs and lows. If the live technical snapshot is unavailable, indicators are computed from the module's demo candles and labelled accordingly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are the Conservative, Base and Bullish scenarios built?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On the 7-day horizon, the cards show the lower bound, central estimate and upper bound of the model's seven-day range. On the 1-year horizon, Base uses the model's next-calendar-year target when published, while Conservative and Bullish apply a risk band derived from the seven-day range. If no long-term target exists, the 1-year Base extends the seven-day drift and is labelled as derived. Each card shows implied market cap using current circulating supply."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between price variance and an exchange's trading spread?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CryptoScope's Spread vs ref column measures how far a pair's USD price sits from the coin's reference price, in basis points and percent. It is a cross-venue dispersion measure. A traditional bid-ask spread is the gap between the best buy and sell order in an order book, which requires live order-book data. Use venue variance as a screening signal, then verify the live book and fees before trading."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can exchange volumes differ between data aggregators?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aggregators track different sets of venues and apply different filters for wash trading, derivatives and reported versus adjusted volume. Some exchanges self-report figures that may be overstated. Treat absolute volume as a rough locator of activity and rely on relative comparisons, volume share, price variance and your own venue due diligence."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does CryptoScope work on mobile and tablet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The terminal is responsive: the top navigation collapses into a module menu below 1200px, tables scroll horizontally where needed, grids drop to two columns on tablet and one column on phones, and primary actions become full-width on mobile. Charts are rendered with HTML5 Canvas and adjust to the available width."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#terminal">Skip to the interactive terminal</a>
+
+  <header class="site-header" id="top">
+    <div class="container topbar">
+      <a class="brand" href="?tool=screener" data-brand aria-label="CryptoScope home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+            <circle cx="16" cy="16" r="12" stroke="#57575e" stroke-width="1.2"/>
+            <circle cx="16" cy="16" r="5" stroke="#7c5cff" stroke-width="1.5"/>
+            <path d="M16 1.5v7M16 23.5v7M1.5 16h7M23.5 16h7" stroke="#9b9ba3" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="1.8" fill="#7c5cff"/>
+          </svg>
+        </span>
+        <span class="brand-word">CryptoScope</span>
+        <span class="brand-chip">Terminal</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Terminal modules">
+        <a class="nav-link" href="?tool=screener" data-tool-link="screener">Screener</a>
+        <a class="nav-link" href="?tool=ohlcv" data-tool-link="ohlcv">OHLCV Charts</a>
+        <a class="nav-link" href="?tool=signals" data-tool-link="signals">Signals</a>
+        <a class="nav-link" href="?tool=forecasts" data-tool-link="forecasts">Forecasts</a>
+        <a class="nav-link" href="?tool=exchanges" data-tool-link="exchanges">Exchanges</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="topbar-note"><span class="status-dot live-dot"></span>Public data · no key required</span>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobileNav" aria-label="Open module menu">
+          <span class="icon menu-open" data-icon="menu" aria-hidden="true"></span>
+          <span class="icon menu-close" data-icon="close" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Terminal modules — collapsed menu" hidden>
+      <div class="mobile-nav-inner">
+        <p class="micro-label">Terminal modules</p>
+        <div class="mobile-nav-grid">
+          <a class="mobile-nav-link" href="?tool=screener" data-tool-link="screener">
+            <span class="mobile-num">01</span>
+            <span><strong>Market Screener</strong><small>Global KPIs + top 100 assets</small></span>
+          </a>
+          <a class="mobile-nav-link" href="?tool=ohlcv" data-tool-link="ohlcv">
+            <span class="mobile-num">02</span>
+            <span><strong>OHLCV Historical Charts</strong><small>Canvas candles, line view + CSV</small></span>
+          </a>
+          <a class="mobile-nav-link" href="?tool=signals" data-tool-link="signals">
+            <span class="mobile-num">03</span>
+            <span><strong>Technical Analysis &amp; Signals</strong><small>RSI, MACD, MAs, levels + risk</small></span>
+          </a>
+          <a class="mobile-nav-link" href="?tool=forecasts" data-tool-link="forecasts">
+            <span class="mobile-num">04</span>
+            <span><strong>Price Forecasts &amp; Scenarios</strong><small>Conservative / Base / Bullish</small></span>
+          </a>
+          <a class="mobile-nav-link" href="?tool=exchanges" data-tool-link="exchanges">
+            <span class="mobile-num">05</span>
+            <span><strong>Exchange &amp; Markets Comparator</strong><small>Pairs, spreads + volume share</small></span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Crypto market intelligence · CoinLore API v2</p>
+          <h1 id="page-title">Read the market.<br><span class="h1-soft">Verify the signal.</span></h1>
+          <p class="lede">CryptoScope turns raw market data into one focused research workflow: screen the top 100 assets, inspect daily OHLCV structure on a canvas chart, read technical signals, stress-test price scenarios, and compare venue liquidity — all in a static, private-by-design terminal.</p>
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="#terminal">Open the terminal <span class="icon" data-icon="arrowDown" aria-hidden="true"></span></a>
+            <a class="btn btn-ghost" href="#guide">Read the field guide <span class="icon" data-icon="arrowRight" aria-hidden="true"></span></a>
+          </div>
+          <ul class="hero-chips" aria-label="Terminal highlights">
+            <li>No account</li>
+            <li>No API key</li>
+            <li>Local-first cache</li>
+            <li>Five linked modules</li>
+          </ul>
+        </div>
+
+        <aside class="hero-index" aria-label="Inside the terminal">
+          <div class="hero-index-head">
+            <p class="micro-label">Inside the terminal</p>
+            <span class="tag">5 modules</span>
+          </div>
+          <ol class="index-list">
+            <li>
+              <a href="?tool=screener" data-tool-link="screener" data-hero-tool="screener">
+                <span class="index-num">01</span>
+                <span class="index-text"><strong>Market Screener</strong><small>Global KPIs + top 100 filter</small></span>
+                <span class="icon" data-icon="arrowUpRight" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="?tool=ohlcv" data-tool-link="ohlcv" data-hero-tool="ohlcv">
+                <span class="index-num">02</span>
+                <span class="index-text"><strong>OHLCV Charts</strong><small>Canvas candlesticks + CSV export</small></span>
+                <span class="icon" data-icon="arrowUpRight" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="?tool=signals" data-tool-link="signals" data-hero-tool="signals">
+                <span class="index-num">03</span>
+                <span class="index-text"><strong>Technical Signals</strong><small>RSI, MACD, MAs, levels + risk</small></span>
+                <span class="icon" data-icon="arrowUpRight" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="?tool=forecasts" data-tool-link="forecasts" data-hero-tool="forecasts">
+                <span class="index-num">04</span>
+                <span class="index-text"><strong>Price Forecasts</strong><small>Conservative / Base / Bullish</small></span>
+                <span class="icon" data-icon="arrowUpRight" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="?tool=exchanges" data-tool-link="exchanges" data-hero-tool="exchanges">
+                <span class="index-num">05</span>
+                <span class="index-text"><strong>Exchanges</strong><small>Pairs, spreads + volume share</small></span>
+                <span class="icon" data-icon="arrowUpRight" aria-hidden="true"></span>
+              </a>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container terminal" id="terminal" aria-label="CryptoScope interactive terminal">
+      <div id="moduleRoot" class="module-root">
+        <div class="panel noscript-panel">
+          <p class="micro-label">Terminal</p>
+          <h2>Loading the CryptoScope terminal…</h2>
+          <p>If this message stays visible, JavaScript is disabled in your browser. The research guide and FAQ below remain fully readable.</p>
+        </div>
+        <noscript>
+          <div class="panel noscript-panel">
+            <h2>JavaScript is required for the live terminal</h2>
+            <p>Enable JavaScript to use the Market Screener, OHLCV Charts, Technical Signals, Price Forecasts, and Exchange Comparator. The field guide and FAQ below are static and available without JavaScript.</p>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Field guide</p>
+          <h2 class="section-title" id="guide-title">How to read the terminal like a researcher.</h2>
+          <p class="section-lede">Markets reward process, not noise. This guide explains the ideas behind every CryptoScope module — from a single daily candle to the liquidity check you should run before sending an order — so you can interpret each number in context.</p>
+        </header>
+
+        <div class="guide-layout">
+          <aside class="guide-toc" aria-label="Field guide contents">
+            <p class="micro-label">On this page</p>
+            <nav aria-label="Field guide sections">
+              <a href="#guide-workflow">Research workflow</a>
+              <a href="#guide-ohlcv">OHLCV, volume &amp; dominance</a>
+              <a href="#guide-signals">RSI, MAs &amp; levels</a>
+              <a href="#guide-forecasts">Forecasts &amp; implied cap</a>
+              <a href="#guide-exchanges">Exchange liquidity &amp; spreads</a>
+              <a href="#methodology">Methodology &amp; limits</a>
+              <a href="#faq">FAQ</a>
+            </nav>
+            <div class="toc-tip">
+              <p class="micro-label">Pro tip</p>
+              <p>Press <kbd>Ctrl</kbd> <kbd>K</kbd> anywhere to jump between coins, modules, and guide sections.</p>
+            </div>
+          </aside>
+
+          <div class="guide-articles">
+            <article class="card guide-article" id="guide-workflow">
+              <p class="article-kicker"><span>01</span> Research workflow</p>
+              <h3>Inside CryptoScope: Five Modules, One Research Workflow</h3>
+              <p>CryptoScope is built around a simple idea: a market view is only useful when you can move from the big picture to a specific decision without losing context. The terminal therefore connects five modules that answer progressively narrower questions.</p>
+              <ul>
+                <li><strong>Market Screener (<code>?tool=screener</code>)</strong> — <em>What is happening across the market?</em> Global KPIs frame total market capitalisation, 24-hour volume, and Bitcoin dominance. The top-100 table lets you search by name or symbol, isolate gainers or losers, filter by market-cap tier, and sort on price, momentum, valuation, or turnover.</li>
+                <li><strong>OHLCV Historical Charts (<code>?tool=ohlcv</code>)</strong> — <em>What does price actually look like?</em> Daily candles, volume, and range statistics show whether a move is a steady trend, a violent wick, or a slow drift. The chart is drawn with native HTML5 Canvas so it stays fast and works without a charting framework.</li>
+                <li><strong>Technical Analysis &amp; Signals (<code>?tool=signals</code>)</strong> — <em>What is momentum saying?</em> A coin-level summary translates the daily technical snapshot into a plain trend bias, indicator readings, support and resistance levels, and risk notes.</li>
+                <li><strong>Price Forecasts &amp; Scenarios (<code>?tool=forecasts</code>)</strong> — <em>What would different outcomes mean?</em> Conservative, Base, and Bullish projections show target prices, upside or downside, and implied market caps so a forecast can be checked against valuation reality.</li>
+                <li><strong>Exchange &amp; Markets Comparator (<code>?tool=exchanges</code>)</strong> — <em>Where would an idea be executed?</em> Trading pairs are compared against a reference price with 24-hour volume share, spread dispersion, and a venue directory.</li>
+              </ul>
+              <p>Every view is addressable by URL. Selecting a coin carries its ID into the query string (for example, <code>?tool=signals&amp;coin=90</code>), so a specific chart, signal card, or scenario set can be bookmarked or shared with a colleague. The Screener’s quick-action buttons move the same asset into Charts, Signals, or Forecasts with one click.</p>
+
+              <h4 id="methodology">Methodology, data freshness, and limitations</h4>
+              <p>Market data comes from the public CoinLore API v2, which requires no API key. CryptoScope requests data lazily: only the module you open and the asset you select trigger network calls. Responses are cached in your browser for roughly 60–120 seconds to reduce load and keep navigation fast. A pill in each module header tells you whether you are looking at a live API response or a Demo Snapshot.</p>
+              <p>If CoinLore times out, blocks the request, or returns an asset without the required data, CryptoScope switches that module to a deterministic, clearly labelled demo snapshot. Demo data is generated locally from illustrative profiles to keep charts, signals, scenarios, and tables interactive; it is never presented as live. Technical ratings are mapped from CoinLore’s daily technical endpoint where available. Support and resistance levels, realised volatility, risk notes, and scenario bands are calculated in your browser from the returned data. CryptoScope does not execute trades, connect wallets, or store personal data.</p>
+              <div class="article-takeaway">
+                <p class="micro-label">Key takeaways</p>
+                <ul>
+                  <li>Move from market-wide context to coin-level detail, then to execution quality, in one browser tab.</li>
+                  <li>Every module and coin selection is URL-addressable and linkable.</li>
+                  <li>Always check the Live API / Demo Snapshot pill before acting on a figure.</li>
+                </ul>
+              </div>
+              <div class="article-cta">
+                <a class="btn btn-secondary btn-sm" href="?tool=screener" data-tool-link="screener">Open the Market Screener <span class="icon" data-icon="arrowRight" aria-hidden="true"></span></a>
+              </div>
+            </article>
+
+            <article class="card guide-article" id="guide-ohlcv">
+              <p class="article-kicker"><span>02</span> Charts &amp; market structure</p>
+              <h3>How to Read OHLCV Candlesticks, Volume, and Market Cap Dominance</h3>
+              <p>An OHLCV chart compresses everything that happened during a trading period into five numbers: open, high, low, close, and volume. Learning to read those five numbers together is the fastest way to move from “price went up” to “who was in control, and how convincing was the move?”</p>
+
+              <h4>Anatomy of a daily candle</h4>
+              <p>Each candle in CryptoScope represents one UTC day. The <strong>open</strong> is the first traded price of the day, the <strong>close</strong> is the last, and the <strong>high</strong> and <strong>low</strong> are the extremes reached in between. The filled body spans the open and close; the thin wicks show where price was rejected. A long upper wick tells you buyers pushed price up but sellers forced it back down before the close. A long lower wick tells the opposite story. A small body with wicks on both sides signals indecision.</p>
+              <div class="concept-grid" aria-label="OHLCV fields explained">
+                <div class="concept-cell"><span class="micro-label">Open</span><strong>First trade</strong><small>Starting point for the UTC day</small></div>
+                <div class="concept-cell"><span class="micro-label">High</span><strong>Peak push</strong><small>Strongest buyer extension</small></div>
+                <div class="concept-cell"><span class="micro-label">Low</span><strong>Deepest flush</strong><small>Strongest seller extension</small></div>
+                <div class="concept-cell"><span class="micro-label">Close</span><strong>Final vote</strong><small>Where the day settled</small></div>
+                <div class="concept-cell"><span class="micro-label">Volume</span><strong>Conviction</strong><small>How much changed hands</small></div>
+              </div>
+              <p>Crypto trades 24/7, so there is no official closing bell. UTC day boundaries are a convention that keeps candles comparable across exchanges and data providers. Read several candles together rather than in isolation: a single green day inside a falling market is noise, while a sequence of higher lows and higher closes is structure. Use the 7-day view for tactical moves, the 90-day view for the current swing, and the 1-year view for the long-term trend.</p>
+
+              <h4>Volume confirms — or contradicts — price</h4>
+              <p>Volume is the second half of the sentence. A breakout above resistance on expanding volume suggests real participation; the same move on shrinking volume is more likely to fail. A sharp sell-off on heavy volume can mark capitulation, while a slow drift lower on light volume often means sellers are not pressing. Always compare volume with its own recent average rather than a fixed number. Also compare turnover with market capitalisation: a $1 billion asset trading $2 billion per day is unusual and should prompt questions about listings, incentives, or the quality of reported volume.</p>
+
+              <h4>Market cap dominance is a risk dial</h4>
+              <p>The Screener’s KPI strip frames the whole market with Total Market Cap, 24h Volume, and BTC Dominance. Bitcoin dominance is BTC’s share of total crypto market capitalisation. When dominance rises while total market cap falls, capital is often rotating toward the largest, most liquid asset — a defensive posture. When dominance falls while total market cap and volume rise, capital may be moving further out the risk curve into altcoins. Context is essential: dominance can rise simply because altcoins fall faster. Read it alongside the 24-hour change in total market cap and volume, not in isolation.</p>
+
+              <h4>A five-point chart checklist</h4>
+              <ul>
+                <li><strong>Structure:</strong> Are closes making higher highs and higher lows, or lower highs and lower lows?</li>
+                <li><strong>Volume:</strong> Is the current move backed by above-average turnover?</li>
+                <li><strong>Location:</strong> Is price near the top, middle, or bottom of its recent range?</li>
+                <li><strong>Closes over wicks:</strong> A candle close through a level matters more than an intraday wick.</li>
+                <li><strong>Timeframe alignment:</strong> Does the 7-day picture agree with the 90-day and 1-year trend?</li>
+              </ul>
+              <div class="article-takeaway">
+                <p class="micro-label">Key takeaways</p>
+                <ul>
+                  <li>Bodies show conviction between open and close; wicks show rejection.</li>
+                  <li>Volume validates price moves — or warns that a move lacks participation.</li>
+                  <li>Rising BTC dominance usually signals defensive rotation; falling dominance can signal appetite for risk.</li>
+                </ul>
+              </div>
+              <div class="article-cta">
+                <a class="btn btn-secondary btn-sm" href="?tool=ohlcv" data-tool-link="ohlcv">Open OHLCV Charts <span class="icon" data-icon="arrowRight" aria-hidden="true"></span></a>
+              </div>
+            </article>
+
+            <article class="card guide-article" id="guide-signals">
+              <p class="article-kicker"><span>03</span> Technical signals</p>
+              <h3>Technical Indicators Explained: RSI, Moving Averages, and Support/Resistance</h3>
+              <p>Indicators do not predict the future; they summarise what price and volume have already done. Their value lies in consistency — turning a noisy chart into a small set of measurable conditions you can compare across assets and across time.</p>
+
+              <h4>RSI measures speed, not destiny</h4>
+              <p>The Relative Strength Index compares the size of recent gains with recent losses over 14 periods, producing a score between 0 and 100. Readings above 70 are conventionally described as overbought and below 30 as oversold. In strong trends, however, RSI can stay above 70 or below 30 for weeks. Treat extremes as warnings about stretch, not as automatic reversal signals. A reading near 50 is neutral; 50–70 says buyers are setting the pace; 30–50 says sellers are setting it. RSI can also diverge from price — price makes a new high while RSI makes a lower high — which flags weakening momentum inside an uptrend.</p>
+
+              <h4>Moving averages define trend context</h4>
+              <p>An exponential moving average (EMA) gives more weight to recent prices, while a simple moving average (SMA) weights every day equally. CryptoScope’s technical card shows the 20-day EMA alongside the 50-day and 200-day SMAs. Price above a rising 50-day SMA usually describes an uptrend; price below it describes a corrective or bearish tape. When the 50-day SMA sits above the 200-day SMA, the medium-term structure is often called bullish; the opposite is a bearish cross structure. All moving averages lag by design. They confirm trend and smooth noise; they do not call turning points.</p>
+
+              <h4>MACD and ADX: momentum and trend strength</h4>
+              <p>The Moving Average Convergence Divergence (MACD) line is the gap between the 12-period and 26-period EMAs. Above zero, it indicates that short-term momentum is stronger than the longer-term baseline; below zero, the reverse. The Average Directional Index (ADX) measures how strong a trend is without saying whether it is up or down. Readings above 25 are often treated as trending, while readings below 20 suggest a range-bound market. A high ADX with falling price tells a very different story from a high ADX with rising price: read direction from price structure and use ADX to judge how much conviction sits behind it.</p>
+
+              <h4>Support and resistance are zones, not lines</h4>
+              <p>Support is a price area where buyers have previously stepped in; resistance is an area where sellers have previously appeared. CryptoScope derives swing levels from rolling daily highs and lows, then shows the nearest two above and below spot with the distance from the current price. Treat these levels as zones and look for confluence: a 60-day low that lines up with the 200-day SMA matters more than a random number on a chart. Compare the distance to the nearest resistance with the distance to the nearest support to estimate reward-to-risk before a setup is considered. If reward-to-risk is below 1:1, the level structure is offering little compensation for the risk taken.</p>
+
+              <h4>Reading the technical summary card</h4>
+              <p>CryptoScope maps CoinLore’s daily technical rating into three plain labels: <strong>Bullish</strong> for buy and strong-buy readings, <strong>Neutral</strong> for neutral, and <strong>Bearish</strong> for sell and strong-sell readings. The card also shows the model’s bullish, neutral, and bearish signal counts so you can see how lopsided the evidence really is. A Neutral rating is information, not indecision: it says the evidence is mixed. Risk notes flag trend alignment, momentum stretch, realised volatility, and how far the nearest levels sit from spot.</p>
+              <div class="article-takeaway">
+                <p class="micro-label">Key takeaways</p>
+                <ul>
+                  <li>RSI extremes mark stretch; they are not automatic buy or sell triggers.</li>
+                  <li>Use moving averages for trend context and MACD / ADX for momentum and trend strength.</li>
+                  <li>Levels are zones: confluence, distance from spot, and reward-to-risk matter more than exact prices.</li>
+                </ul>
+              </div>
+              <div class="article-cta">
+                <a class="btn btn-secondary btn-sm" href="?tool=signals" data-tool-link="signals">Open Technical Signals <span class="icon" data-icon="arrowRight" aria-hidden="true"></span></a>
+              </div>
+            </article>
+
+            <article class="card guide-article" id="guide-forecasts">
+              <p class="article-kicker"><span>04</span> Scenarios &amp; valuation</p>
+              <h3>Understanding Crypto Price Forecasts and Implied Market Cap Sanity Checks</h3>
+              <p>A forecast is not a prophecy. It is a conditional map: <em>if</em> the assumptions embedded in a model roughly hold, <em>then</em> price could be somewhere in this neighbourhood. Used properly, scenarios help you size risk and spot implausible narratives. Used carelessly, they become false precision.</p>
+
+              <h4>What a model forecast can and cannot tell you</h4>
+              <p>CoinLore’s forecast endpoint produces model-generated projections for tomorrow, seven days ahead with a low–high range, and coming calendar years where coverage exists. CryptoScope separates that output into three scenarios rather than displaying a single hero number. The seven-day window is wide for a reason: crypto volatility is high, and a range communicates uncertainty far better than one target. If a forecast is stale, missing short-term data, or unavailable for an asset, CryptoScope labels the module as a Demo Snapshot instead of passing off old or synthetic numbers as live.</p>
+
+              <h4>How Conservative, Base, and Bullish are built</h4>
+              <p>For the 7-day horizon, the three cards use the lower bound, central estimate, and upper bound of the model’s seven-day range. For the 1-year horizon, the Base card uses the model’s next-calendar-year target when one is published. Conservative and Bullish then apply a risk band derived from the seven-day range width, capped so that very wide short-term ranges do not produce absurd long-term bands. When no long-term target is published for a coin, the Base case extends the seven-day drift at a deliberately modest multiple, and the card says so. Every scenario is a what-if, not a promise.</p>
+
+              <h4>Implied market cap: the sanity check that keeps forecasts honest</h4>
+              <p>Price targets feel abstract until you translate them into valuation. CryptoScope multiplies each scenario price by the circulating supply to show implied market cap:</p>
+              <p class="formula"><span class="formula-label">Formula</span>Implied market cap = Scenario price × Circulating supply</p>
+              <p>If a $500 million asset has a Bullish scenario that implies a $50 billion market cap, the model is effectively claiming the asset would join the largest coins in the market. That may be possible, but it deserves scrutiny. Ask how much new capital would need to enter, how the implied cap compares with the sector’s leaders, and whether token unlocks or issuance are about to increase supply. Scenarios hold supply constant, which is a simplification — dilution can raise market cap while leaving price flat or lower.</p>
+
+              <h4>Four questions before trusting any target</h4>
+              <ul>
+                <li><strong>Horizon:</strong> Does the forecast period match your holding period and risk tolerance?</li>
+                <li><strong>Dispersion:</strong> How wide is the range around the central estimate?</li>
+                <li><strong>Valuation:</strong> What does the implied market cap say relative to today’s valuation and peers?</li>
+                <li><strong>Drivers:</strong> What would have to be true — adoption, flows, liquidity, macro conditions — for the scenario to happen?</li>
+              </ul>
+              <p>Scenarios are a tool for thinking in ranges. They are not financial advice, and no model can account for every shock, exploit, regulatory change, or shift in market structure.</p>
+              <div class="article-takeaway">
+                <p class="micro-label">Key takeaways</p>
+                <ul>
+                  <li>Scenarios communicate uncertainty; a single target hides it.</li>
+                  <li>Implied market cap = target price × circulating supply.</li>
+                  <li>Supply is held constant in the scenario math — dilution and unlocks are real risks.</li>
+                </ul>
+              </div>
+              <div class="article-cta">
+                <a class="btn btn-secondary btn-sm" href="?tool=forecasts" data-tool-link="forecasts">Open Price Forecasts <span class="icon" data-icon="arrowRight" aria-hidden="true"></span></a>
+              </div>
+            </article>
+
+            <article class="card guide-article" id="guide-exchanges">
+              <p class="article-kicker"><span>05</span> Liquidity &amp; execution</p>
+              <h3>Evaluating Exchange Liquidity, Trading Pairs, and Spreads Before Executing</h3>
+              <p>A signal is only as good as the venue where you act on it. Two exchanges can show the same BTC price while offering completely different depth, fees, and slippage. The Exchanges module is designed to make those differences visible before an order is routed.</p>
+
+              <h4>Liquidity is more than 24-hour volume</h4>
+              <p>Volume tells you how much changed hands; liquidity tells you how much you can trade without moving the price. A venue can print large volume in a few volatile hours and still have thin order books most of the day. Reported volumes are also not audited uniformly, and some venues incentivise trading that inflates headline numbers. Use volume to identify where activity concentrates, then check order-book depth, typical trade size, and venue reputation before relying on it. For smaller assets, a single market maker can account for most of the displayed depth.</p>
+
+              <h4>Reference price, variance, and spread</h4>
+              <p>CryptoScope compares each trading pair’s USD price with the selected coin’s reference price from the CoinLore ticker. The difference is shown as spread versus reference in basis points and percent:</p>
+              <p class="formula"><span class="formula-label">Formula</span>Spread vs reference (bps) = ((Pair price in USD ÷ Reference price) − 1) × 10,000</p>
+              <p>One basis point is 0.01%. A pair trading 25 bps above the reference is about 0.25% more expensive at that moment. This is a price-dispersion measure, not an order-book bid–ask spread. Large positive or negative deviations can reflect real premiums — regional demand, capital controls, or fiat conversion costs — or stale and thin quotes. Cross-venue dispersion is the median absolute deviation across pairs; smaller values generally indicate a more tightly arbitraged market.</p>
+
+              <h4>Trading pairs and quote currencies matter</h4>
+              <p>BTC/USDT, BTC/USDC, BTC/USD, and BTC/KRW are not interchangeable. Stablecoin pairs carry the credit and depeg risk of the quote asset; USD pairs may settle through banking rails with different hours; KRW pairs can trade at a persistent premium because moving capital across borders is costly. Filter by quote currency in the module when comparing like with like, and treat a single outlier pair as a question rather than an arbitrage signal. The apparent discount may disappear once withdrawal fees, transfer time, and slippage are included.</p>
+
+              <h4>Volume share and venue concentration</h4>
+              <p>Volume share shows how much of the tracked 24-hour volume for a coin sits in each pair. A market where one venue controls most of the volume is concentrated: execution is convenient while that venue is healthy, but operational or regulatory disruption has an outsized effect. CryptoScope also shows the top-three concentration and the largest deviation from reference so you can judge resilience at a glance. The Exchange Directory view extends the same lens to the venues themselves, ranked by reported 24-hour volume and active pairs.</p>
+
+              <h4>A pre-trade venue checklist</h4>
+              <ul>
+                <li><strong>All-in cost:</strong> Maker and taker fees, deposit and withdrawal fees, and any conversion spread.</li>
+                <li><strong>Depth for your size:</strong> Estimate slippage by walking the order book, not by reading the top-of-book price.</li>
+                <li><strong>Quote currency:</strong> USDT, USDC, USD, or fiat — each carries different settlement and credit risks.</li>
+                <li><strong>Operational health:</strong> Withdrawals enabled, chain congestion, maintenance windows, and regulatory access.</li>
+              </ul>
+              <p>None of this guarantees a good outcome, but it prevents avoidable execution mistakes that quietly erode returns.</p>
+              <div class="article-takeaway">
+                <p class="micro-label">Key takeaways</p>
+                <ul>
+                  <li>Volume is not liquidity; depth determines what your order actually costs.</li>
+                  <li>Spread versus reference measures venue dispersion, not bid–ask spread.</li>
+                  <li>Check quote currency, concentration, and operational health before executing.</li>
+                </ul>
+              </div>
+              <div class="article-cta">
+                <a class="btn btn-secondary btn-sm" href="?tool=exchanges" data-tool-link="exchanges">Open Exchanges Comparator <span class="icon" data-icon="arrowRight" aria-hidden="true"></span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>FAQ</p>
+          <h2 class="section-title" id="faq-title">Frequently asked questions</h2>
+          <p class="section-lede">Straight answers about data sources, Demo Snapshots, scenario math, and how to use the terminal responsibly.</p>
+        </header>
+        <div class="faq-grid">
+          <article class="card faq-item">
+            <h3>Is CryptoScope free to use, and do I need an account?</h3>
+            <p>Yes. CryptoScope is free and runs entirely in your browser. There is no sign-up, no API key, and no wallet connection. Market data is requested directly from the public CoinLore API v2, and your only stored data are a short-lived local cache and your last selected coin.</p>
+          </article>
+          <article class="card faq-item">
+            <h3>How often does CryptoScope update market data?</h3>
+            <p>Live prices, volumes, and global metrics refresh every few minutes at the source and are cached in your browser for 60–120 seconds. Daily OHLCV candles, technical ratings, and forecasts update about once per day. Use the Refresh action in a module header to bypass the cache and request a fresh response.</p>
+          </article>
+          <article class="card faq-item">
+            <h3>What does the “Demo Snapshot” status mean?</h3>
+            <p>If a CoinLore endpoint times out, is blocked, hits a rate limit, or lacks data for the selected asset, CryptoScope switches that module to a locally generated, deterministic demo snapshot. The header pill changes to “Demo Snapshot” and an alert explains what happened. Demo figures are illustrative, not live, and should never be treated as real-time market data.</p>
+          </article>
+          <article class="card faq-item">
+            <h3>Are CryptoScope price forecasts financial advice?</h3>
+            <p>No. Forecasts and scenarios are model-generated projections for research and education only. They are not recommendations, predictions, or an offer to buy or sell any asset. Crypto markets are volatile and you can lose money; always do your own research and seek professional advice where appropriate.</p>
+          </article>
+          <article class="card faq-item">
+            <h3>Which timeframes and chart types are available in OHLCV Charts?</h3>
+            <p>CryptoScope loads up to 365 daily UTC candles per asset and lets you view the latest 7, 30, 90 days, or full year. You can switch between candlestick and line views, inspect any candle with the crosshair readout, read the OHLCV summary table, and export the active timeframe as a CSV file.</p>
+          </article>
+          <article class="card faq-item">
+            <h3>How are technical signals and support/resistance levels calculated?</h3>
+            <p>The trend bias and momentum readings use CoinLore’s daily technical snapshot — rating, signal counts, RSI(14), MACD, EMA(20), SMA(50), SMA(200), and ADX(14) — when available. Support and resistance levels, realised volatility, reward-to-risk, and risk notes are computed in your browser from daily highs and lows. If the live technical snapshot is unavailable, indicators are computed from the module’s demo candles and labelled accordingly.</p>
+          </article>
+          <article class="card faq-item">
+            <h3>How are the Conservative, Base, and Bullish scenarios built?</h3>
+            <p>On the 7-day horizon, the cards show the lower bound, central estimate, and upper bound of the model’s seven-day range. On the 1-year horizon, Base uses the model’s next-calendar-year target when published, while Conservative and Bullish apply a risk band derived from the seven-day range. If no long-term target exists, the 1-year Base extends the seven-day drift and is labelled as derived. Each card shows implied market cap using current circulating supply.</p>
+          </article>
+          <article class="card faq-item">
+            <h3>What is the difference between price variance and an exchange’s trading spread?</h3>
+            <p>CryptoScope’s “Spread vs ref” column measures how far a pair’s USD price sits from the coin’s reference price, in basis points and percent. It is a cross-venue dispersion measure. A traditional bid–ask spread is the gap between the best buy and sell order in an order book, which requires live order-book data. Use venue variance as a screening signal, then verify the live book and fees before trading.</p>
+          </article>
+          <article class="card faq-item">
+            <h3>Why can exchange volumes differ between data aggregators?</h3>
+            <p>Aggregators track different sets of venues and apply different filters for wash trading, derivatives, and reported versus adjusted volume. Some exchanges self-report figures that may be overstated. Treat absolute volume as a rough locator of activity and rely on relative comparisons, volume share, price variance, and your own venue due diligence.</p>
+          </article>
+          <article class="card faq-item">
+            <h3>Does CryptoScope work on mobile and tablet?</h3>
+            <p>Yes. The terminal is responsive: the top navigation collapses into a module menu below 1200px, tables scroll horizontally where needed, grids drop to two columns on tablet and one column on phones, and primary actions become full-width on mobile. Charts are rendered with HTML5 Canvas and adjust to the available width.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="?tool=screener" data-brand aria-label="CryptoScope home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                <circle cx="16" cy="16" r="12" stroke="#57575e" stroke-width="1.2"/>
+                <circle cx="16" cy="16" r="5" stroke="#7c5cff" stroke-width="1.5"/>
+                <path d="M16 1.5v7M16 23.5v7M1.5 16h7M23.5 16h7" stroke="#9b9ba3" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="16" cy="16" r="1.8" fill="#7c5cff"/>
+              </svg>
+            </span>
+            <span class="brand-word">CryptoScope</span>
+          </a>
+          <p>A static, browser-based research terminal for reading crypto markets with context. Five modules, one workflow, no account required.</p>
+          <p class="footer-source">Data source: <a href="https://www.coinlore.com/cryptocurrency-data-api" target="_blank" rel="noopener noreferrer">CoinLore API v2</a> — public, no-key market data. Live responses are cached locally for 60–120 seconds.</p>
+        </div>
+        <div class="footer-col">
+          <p class="micro-label">Terminal</p>
+          <a href="?tool=screener" data-tool-link="screener">Market Screener</a>
+          <a href="?tool=ohlcv" data-tool-link="ohlcv">OHLCV Historical Charts</a>
+          <a href="?tool=signals" data-tool-link="signals">Technical Analysis &amp; Signals</a>
+          <a href="?tool=forecasts" data-tool-link="forecasts">Price Forecasts &amp; Scenarios</a>
+          <a href="?tool=exchanges" data-tool-link="exchanges">Exchange &amp; Markets Comparator</a>
+        </div>
+        <div class="footer-col">
+          <p class="micro-label">Field guide</p>
+          <a href="#guide-ohlcv">Reading OHLCV &amp; volume</a>
+          <a href="#guide-signals">RSI, moving averages &amp; levels</a>
+          <a href="#guide-forecasts">Forecasts &amp; implied market cap</a>
+          <a href="#guide-exchanges">Exchange liquidity &amp; spreads</a>
+          <a href="#methodology">Methodology &amp; limitations</a>
+        </div>
+        <div class="footer-col">
+          <p class="micro-label">Transparency</p>
+          <a href="#faq">FAQ</a>
+          <a href="#privacy">Privacy at a glance</a>
+          <a href="#methodology">Data freshness</a>
+          <a href="#guide-workflow">Research workflow</a>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer" role="note">
+        <span class="icon" data-icon="shield" aria-hidden="true"></span>
+        <p><strong>Research and education only — not financial advice.</strong> CryptoScope does not provide investment, legal, or tax advice and does not execute trades. Digital assets are volatile and you can lose money. Model forecasts and technical readings are conditional estimates, not guarantees. Always verify live data on your chosen venue and do your own research.</p>
+      </div>
+
+      <div class="footer-privacy" id="privacy">
+        <p class="footer-privacy-title">Privacy at a glance</p>
+        <p>CryptoScope runs entirely in your browser. Market data is fetched directly from the public CoinLore API; no account, analytics script, or advertising pixel is embedded in this application. Your browser stores only a short-lived market-data cache and your last selected coin in local storage so the terminal feels fast on return. You can clear this at any time by clearing site data.</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 CryptoScope. All rights reserved.</p>
+        <p>Built for traders, researchers, and the curious. Data belongs to its respective providers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="command-dock" type="button" data-open-command aria-label="Open quick search and command palette">
+    <span class="dock-icon" aria-hidden="true"><span class="icon" data-icon="search"></span></span>
+    <span class="dock-text"><span class="dock-long">Quick jump — search coins, modules, or guide sections</span><span class="dock-short">Search coins &amp; tools</span></span>
+    <kbd class="dock-kbd">Ctrl K</kbd>
+  </button>
+
+  <div class="palette-overlay" id="paletteOverlay" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-labelledby="paletteLabel">
+      <div class="palette-head">
+        <span class="micro-label" id="paletteLabel">CryptoScope command palette</span>
+        <button class="palette-close" type="button" data-palette-close aria-label="Close quick search">
+          <span class="icon" data-icon="close" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="palette-search">
+        <span class="icon" data-icon="search" aria-hidden="true"></span>
+        <input id="paletteInput" type="text" placeholder="Search coins, modules, or guide sections…" autocomplete="off" spellcheck="false" aria-label="Search coins, modules, or guide sections" aria-controls="paletteResults">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="palette-results" id="paletteResults" role="listbox" aria-label="Search results"></div>
+      <div class="palette-foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>Enter</kbd> open</span>
+        <span><kbd>Esc</kbd> close</span>
+        <span class="palette-foot-note">Coins open in the active module</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
